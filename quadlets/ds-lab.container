@@ -1,0 +1,25 @@
+[Unit]
+Description=Data Science Lab - ODH PyTorch Notebook
+After=network.target
+
+[Container]
+Image=quay.io/modh/odh-pytorch-notebook:v3-20250808
+PublishPort=8888:8888
+
+Volume=ds-lab-home:/opt/app-root/src
+Volume=/lab-ai/datasets:/opt/app-root/src/datasets:z,ro
+Volume=/lab-ai/models:/opt/app-root/src/models:z,ro
+
+User=1000:0
+SecurityLabelDisable=true
+
+Environment=HOME=/opt/app-root/src
+Environment=NOTEBOOK_ROOT_DIR=/opt/app-root/src
+
+AddDevice=nvidia.com/gpu=all
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

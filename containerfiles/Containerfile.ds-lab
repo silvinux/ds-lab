@@ -1,0 +1,11 @@
+FROM quay.io/modh/odh-pytorch-notebook:v3-20250808
+
+USER root
+
+# Entrypoint wrapper que prepara HOME para cualquier UID
+COPY entrypoint.sh /opt/app-root/bin/entrypoint.sh
+RUN chmod +x /opt/app-root/bin/entrypoint.sh && \
+    chgrp 0 /opt/app-root/bin/entrypoint.sh
+
+USER 1001
+ENTRYPOINT ["/opt/app-root/bin/entrypoint.sh"]
